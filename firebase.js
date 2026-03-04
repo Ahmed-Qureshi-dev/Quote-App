@@ -10,7 +10,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY", // Replace with your actual API key
+  apiKey: "YOUR_API_KEY", 
   authDomain: "quote-app-81e95.firebaseapp.com",
   projectId: "quote-app-81e95",
   storageBucket: "quote-app-81e95.firebasestorage.app",
@@ -40,13 +40,13 @@ const confirmDeleteBtn = document.getElementById('confirmDelete');
 let currentEditId = null;
 let currentDeleteId = null;
 
-// Show modal helper function
+
 function showModal(modal) {
   modal.classList.remove('hidden');
   modalOverlay.classList.remove('hidden');
 }
 
-// Hide all modals
+
 function hideModals() {
   editModal.classList.add('hidden');
   deleteModal.classList.add('hidden');
@@ -55,7 +55,7 @@ function hideModals() {
   currentDeleteId = null;
 }
 
-// Toast notification (optional)
+
 function showToast(message) {
   const toast = document.getElementById('toast');
   if (!toast) return;
@@ -66,12 +66,12 @@ function showToast(message) {
   }, 3000);
 }
 
-// Cancel buttons and overlay click
+
 cancelEditBtn.addEventListener('click', hideModals);
 cancelDeleteBtn.addEventListener('click', hideModals);
 modalOverlay.addEventListener('click', hideModals);
 
-// Open edit modal and fill textarea
+
 function openEditModal(id, text) {
   currentEditId = id;
   editTextarea.value = text;
@@ -79,7 +79,6 @@ function openEditModal(id, text) {
   editTextarea.focus();
 }
 
-// Save edited quote
 saveEditBtn.addEventListener('click', async () => {
   if (!currentEditId) return;
   const newText = editTextarea.value.trim();
@@ -96,13 +95,12 @@ saveEditBtn.addEventListener('click', async () => {
   }
 });
 
-// Open delete confirmation modal
+
 function openDeleteModal(id) {
   currentDeleteId = id;
   showModal(deleteModal);
 }
 
-// Confirm delete
 confirmDeleteBtn.addEventListener('click', async () => {
   if (!currentDeleteId) return;
   try {
@@ -114,7 +112,7 @@ confirmDeleteBtn.addEventListener('click', async () => {
   }
 });
 
-// Add new quote on button click or Enter in quoteInput
+
 addQuoteBtn.addEventListener("click", async () => {
   const quote = quoteInput.value.trim();
   if (!quote) return alert("Please enter a quote");
@@ -137,7 +135,7 @@ quoteInput.addEventListener("keydown", (e) => {
   }
 });
 
-// Real-time quotes display and counter update
+
 onSnapshot(collection(db, "quotes"), (snapshot) => {
   quotesDiv.innerHTML = "";
 
@@ -148,7 +146,7 @@ onSnapshot(collection(db, "quotes"), (snapshot) => {
     const quoteElement = document.createElement("div");
     quoteElement.classList.add("quote");
 
-    // Format date nicely
+
     const createdAt = data.createdAt?.toDate ? data.createdAt.toDate() : new Date();
     const formattedDate = createdAt.toLocaleDateString(undefined, {
       day: "2-digit",
@@ -169,12 +167,12 @@ onSnapshot(collection(db, "quotes"), (snapshot) => {
       </div>
     `;
 
-    // Edit button event
+
     quoteElement.querySelector(".edit-btn").addEventListener("click", () => {
       openEditModal(id, data.text);
     });
 
-    // Delete button event
+ 
     quoteElement.querySelector(".delete-btn").addEventListener("click", () => {
       openDeleteModal(id);
     });
@@ -182,7 +180,7 @@ onSnapshot(collection(db, "quotes"), (snapshot) => {
     quotesDiv.appendChild(quoteElement);
   });
 
-  // Update quotes counter
+
   const total = snapshot.size;
   quoteCount.textContent = total + (total === 1 ? " quote" : " quotes");
 });

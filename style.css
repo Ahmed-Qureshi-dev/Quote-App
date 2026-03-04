@@ -23,7 +23,7 @@ body {
 h1 {
   font-weight: 900;
   font-size: 3.2rem;
-  color: #ff6f61; /* warm coral */
+  color: #b53226; /* warm coral */
   margin-bottom: 0.15em;
 }
 
@@ -64,7 +64,7 @@ h1 {
 }
 
 .new-quote textarea::placeholder {
-  color: #8b8ca1;
+  color: #808080;
 }
 
 .new-quote textarea:focus {
@@ -79,10 +79,10 @@ h1 {
   padding: 0.7rem 2rem;
   font-weight: 700;
   font-size: 1.1rem;
-  color: white;
+  color: rgb(255, 255, 255);
   cursor: pointer;
-  box-shadow: 0 4px 15px #ff6f61aa;
-  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px #ff6e617b;
+  transition:  0.1s ;
 }
 
 .new-quote button:hover {
@@ -124,7 +124,7 @@ h1 {
   border-radius: 20px;
   position: relative;
   font-size: 1.15rem;
-  color: #e1e1eb;
+  color: #e8ebe1;
   box-shadow:
     6px 6px 10px #15161c,
     -6px -6px 10px #24262f;
@@ -155,9 +155,9 @@ h1 {
 }
 
 /* Date below quote text */
-.quote .date {
+.quote.date {
   font-size: 0.75rem;
-  color: #9e9eb2;
+  color: #fe0000;
   margin-top: 0.3rem;
   font-weight: 600;
 }
@@ -177,11 +177,11 @@ h1 {
   transition: opacity 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Show buttons on hover */
+
 .quote:hover {
   background-color: #26272f;
-}
 
+}
 .quote:hover .actions {
   opacity: 1;
   pointer-events: auto;
@@ -190,7 +190,7 @@ h1 {
 
 /* Buttons style */
 .actions button {
-  background: #ff6f61;
+  background: #151414;
   border: none;
   padding: 6px 14px;
   border-radius: 24px;
@@ -204,10 +204,7 @@ h1 {
   white-space: nowrap;
 }
 
-.actions button.delete {
-  background: #ff3c3c;
-  box-shadow: 0 3px 10px #ff3c3c88;
-}
+
 
 .actions button:hover {
   filter: brightness(1.1);
@@ -217,7 +214,7 @@ h1 {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(18, 19, 27, 0.85);
+  background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(7px);
   z-index: 9998;
   opacity: 1;
@@ -291,6 +288,11 @@ h1 {
   gap: 1rem;
 }
 
+#saveEdit{
+    background-color: #1aff00;
+      box-shadow: 0 3px 8px rgba(17, 255, 0, 0.84);
+}
+
 .btn {
   border-radius: 30px;
   padding: 0.55rem 1.8rem;
@@ -321,10 +323,22 @@ h1 {
 }
 
 .delete-btn {
-  background: #ff3c3c;
+    margin-top: 10px;
+  background: #ff0000;
   color: white;
-  box-shadow: 0 0 20px #ff3c3ccc;
+  box-shadow: 0 0 20px #ff3c3c8a;
+  padding:8px 12px;
+  border-radius: 20px;
 }
+.edit-btn {
+    margin-top: 10px;
+  background: #1aff00;
+  color: rgb(0, 0, 0);
+  box-shadow: 0 0 20px #5cff3c8a;
+  padding:8px 19px;
+  border-radius: 20px;
+}
+
 
 @media (max-width: 450px) {
   .modal {
@@ -340,4 +354,20 @@ h1 {
     width: 100%;
     font-size: 1.1rem;
   }
+.new-quote button {
+  align-self: flex-start;
+  background: #ff6f61;
+  border: none;
+  border-radius: 20px;
+  padding: 0.4rem 1rem;
+  font-weight: 500;
+  font-size: 1.0rem;
+  color: rgb(255, 255, 255);
+  cursor: pointer;
+  box-shadow: 0 4px 15px #ff6e617b;
+  transition:  0.1s ;
+}
+
+
+  
 }
